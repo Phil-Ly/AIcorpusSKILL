@@ -1,0 +1,394 @@
+# AI + 具身智能报告 · 采集源配置
+# 说明：
+# 1. 本文件只定义“采什么、怎么采、怎么排序”。
+# 2. 何时执行由 agent 定时任务决定；采集窗口 = 执行时刻往前 window_hours 小时。
+# 3. priority 控制是否启用；weight 控制排序权重。
+# 4. T2 源默认关闭，作为观察名单。
+
+version: 1
+project: ai-embodied-daily-digest
+timezone: Asia/Shanghai
+
+adapters:
+  x:
+    default: x_scrape       # twscrape + 小号池
+    fallback: x_api         # 第三方数据 API
+    accounts_db: "~/.config/ai-digest/x_accounts.db"
+  website:
+    default: html
+  api:
+    default: http_json
+  rss:
+    default: rss
+
+sources:
+  # ---------------- T0 核心 ----------------
+  - id: openai
+    name: OpenAI
+    domain: ai
+    priority: T0
+    method: x
+    handle: "@OpenAI"
+    weight: 1.0
+    enabled: true
+
+  - id: anthropic
+    name: Anthropic
+    domain: ai
+    priority: T0
+    method: x
+    handle: "@AnthropicAI"
+    weight: 1.0
+    enabled: true
+
+  - id: google-deepmind
+    name: Google DeepMind
+    domain: both
+    priority: T0
+    method: x
+    handle: "@GoogleDeepMind"
+    weight: 1.0
+    enabled: true
+    notes: "同时覆盖通用 AI 与具身智能"
+
+  - id: meta-ai
+    name: Meta AI
+    domain: both
+    priority: T0
+    method: x
+    handle: "@AIatMeta"
+    weight: 1.0
+    enabled: true
+    notes: "同时覆盖通用 AI 与具身智能"
+
+  - id: nvidia
+    name: NVIDIA
+    domain: ai
+    priority: T0
+    method: x
+    handle: "@NVIDIAAI"
+    weight: 1.0
+    enabled: true
+    notes: "辅助账号 @NVIDIA，企业动态为主"
+
+  - id: huggingface
+    name: Hugging Face
+    domain: ai
+    priority: T0
+    method: x
+    handle: "@huggingface"
+    weight: 1.0
+    enabled: true
+
+  - id: hf-daily-papers
+    name: HuggingFace Daily Papers
+    domain: both
+    priority: T0
+    method: api
+    url: "https://huggingface.co/api/daily_papers"
+    weight: 0.9
+    enabled: true
+    notes: "唯一论文源，按 AI/具身关键词过滤"
+
+  - id: the-batch
+    name: The Batch
+    domain: ai
+    priority: T0
+    method: x
+    handle: "@DeepLearningAI"
+    weight: 0.8
+    enabled: true
+
+  - id: figure
+    name: Figure AI
+    domain: embodied
+    priority: T0
+    method: x
+    handle: "@figure_robot"
+    weight: 1.0
+    enabled: true
+
+  - id: physical-intelligence
+    name: Physical Intelligence
+    domain: embodied
+    priority: T0
+    method: x
+    handle: "@PhysicalIntel"
+    weight: 1.0
+    enabled: true
+
+  - id: one-x
+    name: 1X Technologies
+    domain: embodied
+    priority: T0
+    method: x
+    handle: "@1x_tech"
+    weight: 1.0
+    enabled: true
+
+  - id: tesla-optimus
+    name: Tesla Optimus
+    domain: embodied
+    priority: T0
+    method: x
+    handle: "@Tesla_Optimus"
+    weight: 1.0
+    enabled: true
+
+  - id: unitree
+    name: 宇树 Unitree
+    domain: embodied
+    priority: T0
+    method: x
+    handle: "@UnitreeRobotics"
+    weight: 1.0
+    enabled: true
+
+  - id: agibot
+    name: 智元 AgiBot
+    domain: embodied
+    priority: T0
+    method: website
+    url: "https://www.agibot.com/"
+    weight: 1.0
+    enabled: true
+    needs_verification: true
+    notes: "无确认的 X 官方号，改采官网新闻页；URL 与正文选择器待确认"
+
+  - id: the-robot-report
+    name: The Robot Report
+    domain: embodied
+    priority: T0
+    method: x
+    handle: "@TheRobotReport"
+    weight: 0.7
+    enabled: true
+
+  # ---------------- T1 建议 ----------------
+  - id: microsoft-research
+    name: Microsoft Research
+    domain: ai
+    priority: T1
+    method: x
+    handle: "@MSFTResearch"
+    weight: 0.8
+    enabled: true
+
+  - id: xai
+    name: xAI
+    domain: ai
+    priority: T1
+    method: x
+    handle: "@xai"
+    weight: 0.9
+    enabled: true
+
+  - id: import-ai
+    name: Import AI
+    domain: ai
+    priority: T1
+    method: x
+    handle: "@jackclarkSF"
+    weight: 0.7
+    enabled: true
+    notes: "个人号，无官方号"
+
+  - id: epoch-ai
+    name: Epoch AI
+    domain: ai
+    priority: T1
+    method: x
+    handle: "@EpochAIResearch"
+    weight: 0.8
+    enabled: true
+
+  - id: the-information
+    name: The Information
+    domain: ai
+    priority: T1
+    method: x
+    handle: "@theinformation"
+    weight: 0.7
+    enabled: true
+    notes: "付费墙；推文不可读时回退到推文文本"
+
+  - id: mit-tech-review
+    name: MIT Technology Review
+    domain: ai
+    priority: T1
+    method: x
+    handle: "@techreview"
+    weight: 0.6
+    enabled: true
+
+  - id: boston-dynamics
+    name: Boston Dynamics
+    domain: embodied
+    priority: T1
+    method: x
+    handle: "@BostonDynamics"
+    weight: 0.8
+    enabled: true
+
+  - id: nvidia-robotics
+    name: NVIDIA Robotics
+    domain: embodied
+    priority: T1
+    method: x
+    handle: "@NVIDIARobotics"
+    weight: 0.8
+    enabled: true
+
+  - id: ieee-spectrum
+    name: IEEE Spectrum
+    domain: both
+    priority: T1
+    method: x
+    handle: "@IEEESpectrum"
+    weight: 0.6
+    enabled: true
+
+  # ---------------- T2 观察（默认关闭） ----------------
+  - id: one-useful-thing
+    name: One Useful Thing
+    domain: ai
+    priority: T2
+    method: x
+    handle: "@emollick"
+    weight: 0.5
+    enabled: false
+    notes: "个人号，偏应用与观点"
+
+  - id: agility
+    name: Agility Robotics
+    domain: embodied
+    priority: T2
+    method: x
+    handle: "@AgilityRobotics"
+    weight: 0.5
+    enabled: false
+
+  - id: apptronik
+    name: Apptronik
+    domain: embodied
+    priority: T2
+    method: x
+    handle: "@Apptronik"
+    weight: 0.5
+    enabled: false
+
+  - id: skild-ai
+    name: Skild AI
+    domain: embodied
+    priority: T2
+    method: x
+    handle: "@skildai"
+    weight: 0.5
+    enabled: false
+
+  - id: toyota-research
+    name: Toyota Research Institute
+    domain: embodied
+    priority: T2
+    method: x
+    handle: "@ToyotaResearch"
+    weight: 0.5
+    enabled: false
+
+  - id: robot-brains
+    name: The Robot Brains Podcast
+    domain: embodied
+    priority: T2
+    method: rss
+    feed: null
+    weight: 0.4
+    enabled: false
+    needs_verification: true
+    notes: "RSS 地址待确认"
+
+# ---------------- 关键词搜索通道 ----------------
+keyword_search:
+  - domain: ai
+    priority: T0
+    query: '("LLM" OR "reasoning model" OR "MoE") min_faves:100 lang:en'
+  - domain: ai
+    priority: T0
+    query: '("agent" OR "open weights" OR "inference cost") min_faves:100 lang:en'
+  - domain: embodied
+    priority: T0
+    query: '("VLA" OR "humanoid" OR "Sim2Real") min_faves:50 lang:en'
+  - domain: embodied
+    priority: T0
+    query: '("world model" OR "dexterous manipulation" OR "robot foundation model") min_faves:50 lang:en'
+  - domain: ai
+    priority: T1
+    query: '(大模型 OR 推理模型 OR 智能体) min_faves:20 lang:zh'
+  - domain: embodied
+    priority: T1
+    query: '(具身智能 OR 人形机器人 OR VLA) min_faves:20 lang:zh'
+
+# ---------------- 排序信号（不进正文） ----------------
+trend_signals:
+  - id: x-engagement
+    content: false
+    fields: [like_count, retweet_count, reply_count]
+  - id: hacker-news
+    content: false
+    url: "https://hn.algolia.com/api/v1/search"
+  - id: reddit
+    content: false
+    subreddits: [MachineLearning, LocalLLaMA]
+  - id: github-trending
+    content: false
+    url: "https://github.com/trending"
+
+# ---------------- 采集策略 ----------------
+collection:
+  window_hours: 24   # AI 可修改：采集窗口 = 执行时刻往前 N 小时
+  mode: window
+  dedup:
+    - tweet_id
+    - canonical_url
+    - event_cluster
+  filters:
+    drop_pure_retweets: true
+    drop_reply_without_thread: true
+    drop_media_only: true
+    keep_quote_tweets: true
+    expand_thread: true
+  rate_limit:
+    request_interval_seconds: [1, 3]
+    batch_size: [5, 10]
+    batch_pause_seconds: [60, 120]
+    jitter: true
+  article_fetch:
+    enabled: false
+    by: model
+    note: "入选后由模型用 WebFetch 抓取主来源正文，不落盘"
+
+# ---------------- 排序与成稿 ----------------
+ranking:
+  formula: "source_weight*0.4 + x_engagement*0.3 + cross_platform_heat*0.2 + domain_match*0.1"
+  quality_threshold: 8
+  fallback_threshold: 7
+  weights:
+    source_weight: 0.4
+    x_engagement: 0.3
+    cross_platform_heat: 0.2
+    domain_match: 0.1
+
+report:
+  total_items: [15, 20]
+  per_domain: [8, 10]
+  candidate_pool: [40, 60]
+  output:
+    - json
+    - markdown
+
+# ---------------- 源治理 ----------------
+governance:
+  review_cycle_days: 14
+  kill_rules:
+    - consecutive_runs_zero_selected: 14
+    - selection_rate_below: 0.05
+    - high_volume_zero_selected: 100

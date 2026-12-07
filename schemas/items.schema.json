@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "items.schema.json",
+  "title": "CollectedItem",
+  "type": "object",
+  "required": ["item_id", "source_id", "source_name", "domain", "method", "text", "url"],
+  "properties": {
+    "item_id": { "type": "string" },
+    "source_id": { "type": "string" },
+    "source_name": { "type": "string" },
+    "domain": { "enum": ["ai", "embodied", "both"] },
+    "method": { "enum": ["x", "api", "website", "rss"] },
+    "author": { "type": "string" },
+    "published_at": { "type": "string" },
+    "title": { "type": "string" },
+    "text": { "type": "string" },
+    "url": { "type": "string" },
+    "links": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "metrics": { "type": "object" },
+    "content_type_hint": {
+      "enum": ["event", "research", "opinion", "resource", "unknown"]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+# 凭证与敏感文件
+.env
+.env.*
+.envrc
+accounts.json
+accounts.*.json
+*.db
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+*.p12
+*.pfx
+
+# 生成的报告（需要时可 git add -f）
+report.md
+report.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# 系统与编辑器
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/
+*.log
+*.tmp
+.cache/
