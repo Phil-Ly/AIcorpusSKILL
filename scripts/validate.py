@@ -132,7 +132,7 @@ def check_markdown(path: Path, min_items: int, max_items: int) -> tuple[list[str
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="校验报告结构")
-    parser.add_argument("--report", default="report.json")
+    parser.add_argument("--report", required=True)
     parser.add_argument("--markdown", default="")
     parser.add_argument("--min-items", type=int, default=10)
     parser.add_argument("--max-items", type=int, default=20)

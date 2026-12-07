@@ -29,8 +29,12 @@ description: 由 agent 定时任务唤起，采集执行时刻前 24 小时的 A
 
 ## 输出
 
-- `report.md`
-- `report.json`
+报告写到调用方工作目录，默认就是 agent 项目空间的根目录，不建 `data/` 之类的子目录。
+
+- `report-YYYY-MM-DD-HHMM.md`
+- `report-YYYY-MM-DD-HHMM.json`
+
+实际路径由 `collect.py` 在 JSON 的 `output` 字段里给出；目录可在 `sources.yaml` 的 `report.output_dir` 修改，默认 `.`。
 
 ## 执行流程
 
@@ -62,14 +66,14 @@ python3 scripts/collect.py
 
 - 完成入选和排序；
 - 对入选条目，用 WebFetch 抓取主来源链接正文；
-- 写 `report.md` 和 `report.json`。
+- 按 `collect.py` 输出里的 `output.markdown` 和 `output.json` 写报告，不要写进 skill 安装目录。
 
 ### 4. 自检与校验
 
 读 `prompts/03-selfcheck.md`，然后：
 
 ```bash
-python3 scripts/validate.py --report report.json --markdown report.md
+python3 scripts/validate.py --report <output.json> --markdown <output.markdown>
 ```
 
 ## 依赖
@@ -87,6 +91,7 @@ python3 -m pip install -r requirements.txt
 ## 禁止
 
 - 不要在 skill 内做定时调度。
+- 不要把报告写进 skill 安装目录。
 - 不要写采集 raw 文件、中间 JSON、游标或状态文件。
 - 不要把报告写入飞书或发布 RSS。
 - 不要让脚本做语义判断。

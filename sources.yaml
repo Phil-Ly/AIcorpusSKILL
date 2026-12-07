@@ -378,6 +378,7 @@ ranking:
     domain_match: 0.1
 
 report:
+  output_dir: "."   # 相对于调用方工作目录，直接写到 agent 项目空间根目录
   total_items: [15, 20]
   per_domain: [8, 10]
   candidate_pool: [40, 60]

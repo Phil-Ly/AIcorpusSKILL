@@ -11,11 +11,13 @@ import argparse
 import asyncio
 import hashlib
 import json
+import os
 import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
+from zoneinfo import ZoneInfo
 
 try:
     import yaml
@@ -320,6 +322,19 @@ async def run(args) -> int:
     start = end - timedelta(hours=window_hours)
     sources = [source for source in config.get("sources", []) if source.get("enabled", True)]
 
+    report_cfg = config.get("report", {}) or {}
+    output_dir = Path(os.path.expanduser(str(report_cfg.get("output_dir", "."))))
+    try:
+        local_tz = ZoneInfo(str(config.get("timezone", "Asia/Shanghai")))
+    except Exception:
+        local_tz = timezone.utc
+    stamp = end.astimezone(local_tz).strftime("%Y-%m-%d-%H%M")
+    output = {
+        "dir": str(output_dir),
+        "markdown": str(output_dir / f"report-{stamp}.md"),
+        "json": str(output_dir / f"report-{stamp}.json"),
+    }
+
     if args.dry_run:
         items = make_dry_run_items(sources, start)
     else:
@@ -347,9 +362,13 @@ async def run(args) -> int:
 
     items.sort(key=lambda entry: entry.get("published_at") or "", reverse=True)
 
+    if not args.dry_run and items:
+        output_dir.mkdir(parents=True, exist_ok=True)
+
     payload = {
         "period": {"start": iso(start), "end": iso(end)},
         "window_hours": window_hours,
+        "output": output,
         "items": items,
     }
     json.dump(payload, sys.stdout, ensure_ascii=False)

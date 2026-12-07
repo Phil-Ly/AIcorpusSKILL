@@ -12,9 +12,9 @@ accounts.*.json
 *.p12
 *.pfx
 
-# 生成的报告（需要时可 git add -f）
-report.md
-report.json
+# 本地生成的报告（如果手动放进仓库）
+report-[0-9]*.md
+report-[0-9]*.json
 
 # Python
 __pycache__/

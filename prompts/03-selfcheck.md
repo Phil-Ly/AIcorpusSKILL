@@ -35,4 +35,5 @@
 - [ ] AI 与具身两个领域都有内容，或写明为什么没有。
 - [ ] `report.json` 字段完整。
 - [ ] 报告 `period` 与 `collect.py` 输出的 `period` 一致。
-- [ ] 运行 `python scripts/validate.py --report report.json --markdown report.md` 通过。
+- [ ] 报告写在 `output.markdown` / `output.json` 指定路径，没有写进 skill 安装目录。
+- [ ] 运行 `python scripts/validate.py --report <output.json> --markdown <output.markdown>` 通过。

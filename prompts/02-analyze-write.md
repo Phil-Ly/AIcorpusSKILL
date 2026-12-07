@@ -76,7 +76,7 @@
 
 ## 结构化输出
 
-同时写 `report.json`：
+按 `collect.py` 输出里的 `output.markdown` 和 `output.json` 写报告，不要写进 skill 安装目录：
 
 ```json
 {
