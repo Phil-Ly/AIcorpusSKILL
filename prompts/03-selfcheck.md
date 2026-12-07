@@ -36,4 +36,4 @@
 - [ ] `report.json` 字段完整。
 - [ ] 报告 `period` 与 `collect.py` 输出的 `period` 一致。
 - [ ] 报告写在 `output.markdown` / `output.json` 指定路径，没有写进 skill 安装目录。
-- [ ] 运行 `python scripts/validate.py --report <output.json> --markdown <output.markdown>` 通过。
+- [ ] 运行 `"$HOME/.local/share/ai-digest/venv/bin/python" scripts/validate.py --report <output.json> --markdown <output.markdown>` 通过。

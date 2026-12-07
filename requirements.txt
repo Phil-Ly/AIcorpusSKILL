@@ -1,7 +1,8 @@
-PyYAML>=6.0
-requests>=2.31
-beautifulsoup4>=4.12
-feedparser>=6.0
+# 仅在 Python 3.12.13 上验证；完整传递依赖见 requirements.lock
+PyYAML==6.0.4
+requests==2.34.2
+beautifulsoup4==4.15.0
+feedparser==6.0.14
 
 # X 采集（默认后端）
-twscrape>=0.10
+twscrape==0.21.1

@@ -19,7 +19,7 @@ description: 由 agent 定时任务唤起，采集执行时刻前 24 小时的 A
 
 - 窗口 = 执行时刻往前 `collection.window_hours` 小时，默认 24。
 - 持久修改：改 `sources.yaml` 的 `collection.window_hours`。
-- 单次修改：运行 `python3 scripts/collect.py --hours 48`，只影响这一次，不改配置。
+- 单次修改：运行 `"$HOME/.local/share/ai-digest/venv/bin/python" scripts/collect.py --hours 48`，只影响这一次，不改配置。
 - 不传 `--hours` 时，脚本读配置里的值。
 - 采集脚本只输出 JSON 到 stdout，不写 raw 文件、不写中间 JSON、不做游标或状态。
 
@@ -41,7 +41,7 @@ description: 由 agent 定时任务唤起，采集执行时刻前 24 小时的 A
 ### 1. 采集
 
 ```bash
-python3 scripts/collect.py
+"$HOME/.local/share/ai-digest/venv/bin/python" scripts/collect.py
 ```
 
 脚本读取 `sources.yaml`，采集执行时刻前 24 小时的内容，把 JSON 输出到 stdout：
@@ -73,19 +73,22 @@ python3 scripts/collect.py
 读 `prompts/03-selfcheck.md`，然后：
 
 ```bash
-python3 scripts/validate.py --report <output.json> --markdown <output.markdown>
+"$HOME/.local/share/ai-digest/venv/bin/python" scripts/validate.py --report <output.json> --markdown <output.markdown>
 ```
 
 ## 依赖
 
-- Python 3.10+（twscrape 建议 3.11 / 3.12；3.14 需自行验证依赖兼容性）
-- `PyYAML`、`requests`、`beautifulsoup4`、`feedparser`
-- X 采集：`twscrape`，账号库路径由环境变量 `X_ACCOUNTS_DB` 指定，默认 `~/.config/ai-digest/x_accounts.db`；首次使用需先准备并登录小号
+- Python **3.12.13**（见 `.python-version`），不要用系统 `python3`（3.14）
+- 运行时解释器：`~/.local/share/ai-digest/venv/bin/python`
+- 直接依赖锁定在 `requirements.txt`，完整传递依赖锁定在 `requirements.lock`
+- X 采集：`twscrape==0.21.1`，账号库可用环境变量 `X_ACCOUNTS_DB` 覆盖，默认 `~/.config/ai-digest/x_accounts.db`；首次使用需先登录小号
 
-安装：
+首次安装或依赖变更时执行：
 
 ```bash
-python3 -m pip install -r requirements.txt
+python3.12 -m venv "$HOME/.local/share/ai-digest/venv"
+"$HOME/.local/share/ai-digest/venv/bin/pip" install -r requirements.lock
+"$HOME/.local/share/ai-digest/venv/bin/pip" check
 ```
 
 ## 禁止

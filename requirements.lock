@@ -1,0 +1,29 @@
+# Python 3.12.13
+# Generated from the verified environment on 2026-12-07.
+# Install with:
+#   python3.12 -m venv "$HOME/.local/share/ai-digest/venv"
+#   "$HOME/.local/share/ai-digest/venv/bin/pip" install -r requirements.lock
+aiosqlite==0.22.1
+anyio==4.16.0
+beautifulsoup4==4.15.0
+certifi==2026.11.20
+cffi==2.1.1
+charset-normalizer==3.5.3
+curl_cffi==0.17.0
+fake-useragent==2.2.0
+feedparser==6.0.14
+feedparser-sgmllib==2.1.0
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.29.0
+idna==3.21
+loguru==0.8.0
+py-machineid==1.0.0
+pycparser==3.12
+PyOTP==2.12.4
+PyYAML==6.0.4
+requests==2.34.2
+soupsieve==4.1.4
+twscrape==0.21.1
+typing_extensions==4.16.0
+urllib3==2.8.0
